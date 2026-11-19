@@ -8,8 +8,8 @@ import { seoConfig } from '@/config/seoConfig';
 const projects = [
   {
     id: 1,
-    slug: "dil-se-rock",
-    title: "Dil Se Rock",
+    slug: "dil-se-khelo",
+    title: "Dil Se Khelo",
     category: "DESIGN · OUR WORK",
     image: '/assets/work/wrk1.png',
   },
