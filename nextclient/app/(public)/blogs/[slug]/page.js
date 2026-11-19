@@ -1,17 +1,17 @@
-'use client'
+"use client";
 
 /**
  * Single Blog Page
  */
 
-import { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
-import Link from 'next/link';
-import blogService from '@/services/blogService';
-import Loading from '@/components/Loading';
-import SEO from '@/components/SEO';
-import { getBlogSEOData, createArticleSchema } from '@/config/seoConfig';
-import { formatDate } from '@/utils/formatters';
+import { useState, useEffect } from "react";
+import { useParams } from "next/navigation";
+import Link from "next/link";
+import blogService from "@/services/blogService";
+import Loading from "@/components/Loading";
+import SEO from "@/components/SEO";
+import { getBlogSEOData, createArticleSchema } from "@/config/seoConfig";
+import { formatDate } from "@/utils/formatters";
 
 export default function SingleBlog() {
   const { slug } = useParams();
@@ -25,8 +25,8 @@ export default function SingleBlog() {
         const response = await blogService.getBlogBySlug(slug);
         setBlog(response.data.blog);
       } catch (error) {
-        setError('Failed to load blog');
-        console.error('Error fetching blog:', error);
+        setError("Failed to load blog");
+        console.error("Error fetching blog:", error);
       } finally {
         setLoading(false);
       }
@@ -36,7 +36,9 @@ export default function SingleBlog() {
 
   if (loading)
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', padding: '80px 0' }}>
+      <div
+        style={{ display: "flex", justifyContent: "center", padding: "80px 0" }}
+      >
         <Loading />
       </div>
     );
@@ -45,22 +47,28 @@ export default function SingleBlog() {
     return (
       <div style={styles.stateWrap}>
         <div style={styles.errorBox}>{error}</div>
-        <Link href="/blogs" style={styles.backLink}>← Back to Blogs</Link>
+        <Link href="/blogs" style={styles.backLink}>
+          ← Back to Blogs
+        </Link>
       </div>
     );
 
   if (!blog)
     return (
       <div style={styles.stateWrap}>
-        <p style={{ color: '#888', fontSize: '15px', marginBottom: '16px' }}>Blog not found.</p>
-        <Link href="/blogs" style={styles.backLink}>← Back to Blogs</Link>
+        <p style={{ color: "#888", fontSize: "15px", marginBottom: "16px" }}>
+          Blog not found.
+        </p>
+        <Link href="/blogs" style={styles.backLink}>
+          ← Back to Blogs
+        </Link>
       </div>
     );
 
   return (
     <>
       {blog && (
-        <SEO 
+        <SEO
           title={getBlogSEOData(blog).title}
           description={getBlogSEOData(blog).description}
           keywords={getBlogSEOData(blog).keywords}
@@ -70,8 +78,14 @@ export default function SingleBlog() {
           structured={createArticleSchema(blog)}
         />
       )}
-      <div style={{ fontFamily: "'DM Sans', sans-serif", background: '#fff', minHeight: '100vh' }}>
-      <style>{`
+      <div
+        style={{
+          fontFamily: "'DM Sans', sans-serif",
+          background: "#fff",
+          minHeight: "100vh",
+        }}
+      >
+        <style>{`
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         /* ── HERO IMAGE ── */
@@ -259,72 +273,74 @@ export default function SingleBlog() {
         }
       `}</style>
 
-      {/* ── HERO IMAGE ── */}
-      <div className="sb-hero">
-        <img src={blog.image} alt={blog.title} />
-        <div className="sb-hero-overlay" />
-      </div>
+        {/* ── HERO IMAGE ── */}
+        <div className="sb-hero">
+          <img src={blog.image} alt={blog.title} />
+          <div className="sb-hero-overlay" />
+        </div>
 
-      {/* ── ARTICLE ── */}
-      <article className="sb-article">
+        {/* ── ARTICLE ── */}
+        <article className="sb-article">
+          {/* Back */}
+          <Link href="/blogs" className="sb-back">
+            ← Back to Blogs
+          </Link>
 
-        {/* Back */}
-        <Link href="/blogs" className="sb-back">← Back to Blogs</Link>
+          {/* Category */}
+          {blog.category && <div className="sb-category">{blog.category}</div>}
 
-        {/* Category */}
-        {blog.category && (
-          <div className="sb-category">{blog.category}</div>
-        )}
+          {/* Title */}
+          {/* <h1 className="sb-title">{blog.title}</h1> */}
 
-        {/* Title */}
-        {/* <h1 className="sb-title">{blog.title}</h1> */}
-
-        {/* Meta */}
-        <div className="sb-meta">
-          <div className="sb-meta-item">
-            By <strong>{blog.author || 'Admin'}</strong>
+          {/* Meta */}
+          <div className="sb-meta">
+            <div className="sb-meta-item">
+              By <strong>{blog.author || "Admin"}</strong>
+            </div>
+            <div className="sb-meta-item">{formatDate(blog.createdAt)}</div>
+            {blog.views !== undefined && (
+              <div className="sb-meta-item">{blog.views} views</div>
+            )}
           </div>
-          <div className="sb-meta-item">{formatDate(blog.createdAt)}</div>
-          {blog.views !== undefined && (
-            <div className="sb-meta-item">{blog.views} views</div>
+
+          {/* Gold line */}
+          <div className="sb-gold-line" />
+
+          {/* Description */}
+          {blog.description && <h1 className="sb-title">{blog.description}</h1>}
+
+          {/* Tags */}
+          {blog.tags && blog.tags.length > 0 && (
+            <div className="sb-tags">
+              {blog.tags.map((tag) => (
+                <span key={tag} className="sb-tag">
+                  #{tag}
+                </span>
+              ))}
+            </div>
           )}
-        </div>
 
-        {/* Gold line */}
-        <div className="sb-gold-line" />
+          {/* Content */}
+          <div
+            className="sb-prose"
+            style={{ whiteSpace: "pre-wrap" }}
+            dangerouslySetInnerHTML={{ __html: blog.content }}
+          />
 
-        {/* Description */}
-        {blog.description && (
-          <h1 className="sb-title">{blog.description}</h1>
-        )}
-
-        {/* Tags */}
-        {blog.tags && blog.tags.length > 0 && (
-          <div className="sb-tags">
-            {blog.tags.map((tag) => (
-              <span key={tag} className="sb-tag">#{tag}</span>
-            ))}
+          {/* CTA */}
+          <div className="sb-cta">
+            <h3 className="sb-cta-heading">
+              Want more <em>insights?</em>
+            </h3>
+            <p className="sb-cta-sub">
+              Explore our other articles and stay updated with the latest
+              digital marketing trends.
+            </p>
+            <Link href="/blogs" className="sb-cta-btn">
+              Read More Articles
+            </Link>
           </div>
-        )}
-
-        {/* Content */}
-        <div
-          className="sb-prose"
-          dangerouslySetInnerHTML={{ __html: blog.content }}
-        />
-
-        {/* CTA */}
-        <div className="sb-cta">
-          <h3 className="sb-cta-heading">
-            Want more <em>insights?</em>
-          </h3>
-          <p className="sb-cta-sub">
-            Explore our other articles and stay updated with the latest digital marketing trends.
-          </p>
-          <Link href="/blogs" className="sb-cta-btn">Read More Articles</Link>
-        </div>
-
-      </article>
+        </article>
       </div>
     </>
   );
@@ -332,26 +348,26 @@ export default function SingleBlog() {
 
 const styles = {
   stateWrap: {
-    maxWidth: '600px',
-    margin: '80px auto',
-    padding: '0 24px',
-    textAlign: 'center',
+    maxWidth: "600px",
+    margin: "80px auto",
+    padding: "0 24px",
+    textAlign: "center",
   },
   errorBox: {
-    background: '#fdf2f2',
-    border: '1px solid #f5c6c6',
-    color: '#c0392b',
-    padding: '14px 20px',
-    fontSize: '13.5px',
-    marginBottom: '20px',
-    borderRadius: '2px',
+    background: "#fdf2f2",
+    border: "1px solid #f5c6c6",
+    color: "#c0392b",
+    padding: "14px 20px",
+    fontSize: "13.5px",
+    marginBottom: "20px",
+    borderRadius: "2px",
   },
   backLink: {
-    fontSize: '11px',
-    fontWeight: '700',
-    letterSpacing: '2px',
-    textTransform: 'uppercase',
-    color: '#b08d57',
-    textDecoration: 'none',
+    fontSize: "11px",
+    fontWeight: "700",
+    letterSpacing: "2px",
+    textTransform: "uppercase",
+    color: "#b08d57",
+    textDecoration: "none",
   },
 };
