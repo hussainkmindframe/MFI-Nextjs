@@ -105,9 +105,9 @@ const portfolioData = {
   },
 
   // ── Our Work (Creative Communication & Advertising) ───────────────────────
-  "dil-se-rock": {
-    title: "Dil Se Rock",
-    desc: "A bold and energetic packaging design for Dil Se Rock — capturing the spirit of music and culture through creative visual communication.",
+  "dil-se-khelo": {
+    title: "Dil Se Khelo",
+    desc: "A bold and energetic packaging design for Dil Se Khelo — capturing the spirit of music and culture through creative visual communication.",
     category: "Design, Our Work",
     date: "2023",
     images: ["/assets/work/wrk1.png"],
