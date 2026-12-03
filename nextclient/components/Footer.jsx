@@ -187,7 +187,7 @@ export default function Footer() {
               <p style={{ margin: "0 0 4px" }}>
                 Mob:{" "}
                 <span style={{ color: "#fff" }}>
-                  +91 9892000733 / +91 9167830733
+                  +91 9892000733
                 </span>
               </p>
               <p style={{ margin: 0 }}>

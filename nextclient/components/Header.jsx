@@ -383,7 +383,7 @@ export default function Header() {
           {/* Contact block */}
           <div style={{ padding: "20px 28px 28px", borderTop: "1px solid #f0f0f0" }}>
             <p style={{ fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: gold, fontFamily: "Georgia, serif", margin: "0 0 12px", fontWeight: 700 }}>Get In Touch</p>
-            <p style={{ fontSize: 13, color: "#444", margin: "0 0 3px", fontFamily: "Georgia, serif" }}>+91 9892000733 / +91 9167830733</p>
+            <p style={{ fontSize: 13, color: "#444", margin: "0 0 3px", fontFamily: "Georgia, serif" }}>+91 9892000733</p>
             <p style={{ fontSize: 13, color: "#444", margin: "0 0 18px", fontFamily: "Georgia, serif" }}>info@mindframeindia.com</p>
             <Link href="/contact-us" onClick={() => setSidebarOpen(false)}
               style={{ display: "inline-block", padding: "10px 22px", background: gold, color: "#fff", fontSize: 12.5, fontFamily: "Georgia, serif", textDecoration: "none", letterSpacing: 0.5, borderRadius: 2, transition: "background 0.2s" }}

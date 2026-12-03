@@ -58,7 +58,7 @@ const branches = [
     address:
       "6th Floor Bhukanvala Chambers B-22, Off Link Road, Veera Desai Rd, Andheri West, Mumbai, Maharashtra 400053",
 
-    phone: "+91 9892000733 / +91 9167830733",
+    phone: "+91 9892000733",
     email: "info@mindframeindia.com",
   },
   {
